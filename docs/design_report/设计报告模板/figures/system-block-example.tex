@@ -1,0 +1,16 @@
+% 示例矢量框图（可直接修改，或在正文中替换为 \includegraphics{figures/your_image.png}）
+\begin{tikzpicture}[>=Latex,font=\small,scale=0.90,transform shape,
+  blk/.style={draw=EBlue,line width=0.8pt,fill=EPale,rounded corners=3pt,align=center,inner sep=6pt,minimum height=1.0cm},
+  core/.style={draw=ETeal,line width=0.9pt,fill=ETeal!8,rounded corners=3pt,align=center,inner sep=6pt,minimum height=1.05cm}
+]
+  \node[blk]                        (in)   {\textbf{输入 / 传感模块}\\{\footnotesize 信号调理与保护}};
+  \node[core, right=1.0cm of in]    (mcu)  {\textbf{主控与算法处理}\\{\footnotesize MCU / FPGA / 算法}};
+  \node[blk,  right=1.0cm of mcu]   (out)  {\textbf{执行 / 输出与显示}\\{\footnotesize 驱动、屏幕与接口}};
+  \node[blk,  below=0.75cm of mcu]  (pwr)  {\textbf{电源管理模块}\\{\footnotesize 低压供电与保护}};
+
+  \draw[->,thick,EBlue] (in.east)  -- (mcu.west);
+  \draw[->,thick,ETeal] (mcu.east) -- (out.west);
+  \draw[->,thick,gray!75] (pwr.north) -- (mcu.south);
+  \draw[->,thick,gray!75] (pwr.west) -| (in.south);
+  \draw[->,thick,gray!75] (pwr.east) -| (out.south);
+\end{tikzpicture}

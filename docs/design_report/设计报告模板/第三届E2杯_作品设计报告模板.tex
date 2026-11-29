@@ -1,0 +1,291 @@
+% !TEX program = xelatex
+% =====================================================================
+% 第三届 E2 杯电子设计竞赛 —— 作品设计报告 LaTeX 模板
+% 编译方式：XeLaTeX（Overleaf 请在 Menu -> Compiler 中选择 XeLaTeX）
+% 提交要求：定稿时须同时提交编译后的 PDF 与完整 .tex 源文件（含图片）
+% =====================================================================
+\documentclass[UTF8,a4paper,10.5pt,fontset=none]{ctexart}
+
+% ---------- 页面与版式 ----------
+\usepackage[left=2.2cm,right=2.2cm,top=2.2cm,bottom=2.2cm]{geometry}
+\usepackage{fontspec}
+
+% 自动适配 Overleaf / Windows / macOS / Linux 常见中文字体，开箱即用
+\IfFontExistsTF{FandolSong-Regular.otf}{%
+  \setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf,ItalicFont=FandolKai-Regular.otf]%
+  \setCJKsansfont{FandolHei-Regular.otf}%
+  \setCJKmonofont{FandolFang-Regular.otf}%
+}{%
+  \IfFontExistsTF{SimSun}{%
+    \setCJKmainfont{SimSun}[AutoFakeBold=2.5]%
+    \setCJKsansfont{SimHei}%
+    \setCJKmonofont{FangSong}%
+  }{%
+    \IfFontExistsTF{Songti SC}{%
+      \setCJKmainfont{Songti SC}%
+      \setCJKsansfont{PingFang SC}%
+      \setCJKmonofont{STFangsong}%
+    }{%
+      \IfFontExistsTF{Source Han Serif CN}{%
+        \setCJKmainfont{Source Han Serif CN}%
+        \setCJKsansfont{Source Han Sans CN}%
+        \setCJKmonofont{Source Han Sans CN}%
+      }{%
+        \setCJKmainfont{Noto Serif CJK SC}%
+        \setCJKsansfont{Noto Sans CJK SC}%
+        \setCJKmonofont{Noto Sans CJK SC}%
+      }%
+    }%
+  }%
+}
+
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs,tabularx,array,multirow}
+\usepackage{enumitem,float,caption,subcaption}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[colorlinks=true,linkcolor=EBlue,urlcolor=EBlue,citecolor=EBlue]{hyperref}
+
+\definecolor{EBlue}{HTML}{1E4E79}
+\definecolor{ETeal}{HTML}{147D73}
+\definecolor{EPale}{HTML}{F2F6FA}
+\definecolor{CodeBg}{HTML}{F7F8FA}
+
+\lstset{
+  basicstyle=\ttfamily\footnotesize,
+  backgroundcolor=\color{CodeBg},
+  frame=single,
+  rulecolor=\color{black!15},
+  breaklines=true,
+  columns=flexible,
+  numbers=left,
+  numberstyle=\tiny\color{gray}
+}
+
+\setlength{\parskip}{0.3em}
+\setlength{\headheight}{15pt}
+\setlist[enumerate]{nosep,leftmargin=1.8em,itemsep=0.2em}
+\setlist[itemize]{nosep,leftmargin=1.6em,itemsep=0.18em}
+
+% ---------- 队伍信息（请修改此处） ----------
+\newcommand{\ProjectTitle}{【在此填写作品名称，如：简易数字示波器与波形参数分析仪】}
+\newcommand{\TrackName}{【赛题方向，如：仪器仪表类】}
+\newcommand{\GroupName}{【新生组 / 老生竞技组 / 新生挑战老生组】}
+\newcommand{\TeamName}{【队伍名称与编号】}
+\newcommand{\TeamMembers}{【成员1（学号）、成员2（学号）、成员3（学号）】}
+\newcommand{\GitRepoURL}{https://github.com/your-org/your-repo}
+\newcommand{\GitTagOrHash}{【定稿 Tag 或完整 Commit Hash，如 v1.0-final / a1b2c3d...】}
+
+% ---------- 页眉页脚 ----------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize 第三届 E\textsuperscript{2} 杯电子设计竞赛设计报告}
+\fancyhead[R]{\footnotesize \TrackName}
+\fancyfoot[C]{\footnotesize 第 \thepage 页}
+
+\begin{document}
+
+% ==================== 标题与队伍信息区 ====================
+\begin{center}
+  {\Large\bfseries \ProjectTitle}\\[6pt]
+  {\normalsize 第三届 E\textsuperscript{2} 杯电子设计竞赛作品设计报告}\\[10pt]
+\end{center}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}p{0.18\textwidth}X@{}}
+\toprule
+\textbf{赛题方向} & \TrackName \hfill \textbf{参赛组别：}\GroupName \\
+\textbf{队伍名称} & \TeamName \\
+\textbf{参赛成员} & \TeamMembers \\
+\textbf{Git 仓库地址} & \url{\GitRepoURL} \\
+\textbf{定稿版本标识} & \texttt{\GitTagOrHash} \\
+\textbf{提交日期} & 2027 年 1 月 \underline{\hspace{0.8cm}} 日 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ==================== 摘要 ====================
+\noindent\textbf{摘要：}【用 150--250 字简要概括系统架构、核心软硬件方案、关键实测指标及已完成的提高项。例如：本系统以 XXX 为核心，采用 XXX 模拟前端与 XXX 算法，实测在 XXX 条件下达到 XXX 指标，完成了全部基础要求及提高项 1、2、3。】
+
+\noindent\textbf{关键词：}【关键词1】；【关键词2】；【关键词3】；【关键词4】
+
+\vspace{0.3cm}
+\hrule
+\vspace{0.3cm}
+
+% ==================== 1. 系统方案与比较 ====================
+\section{系统方案设计与比较}
+% 对应章程 D 项评分：方案比较与原理（3 分）
+% 提示：不要只罗列最终选型，应简明对比 2--3 种可行方案的优缺点，并说明结合赛题指标后的取舍理由。
+
+\subsection{总体系统架构}
+【在此说明系统由哪些核心模块组成、信号流/能量流/控制流如何传递，并结合图~\ref{fig:sys} 进行说明。】
+
+\begin{figure}[H]
+\centering
+% 可直接修改 figures/system-block-example.tex，或注释下行改用 \includegraphics[width=0.88\textwidth]{figures/your_diagram.png}
+\input{figures/system-block-example.tex}
+\caption{系统总体结构框图（示例，请替换为本队实际架构图）。}
+\label{fig:sys}
+\end{figure}
+
+\subsection{关键模块方案论证}
+【针对主控芯片、传感/前端电路、核心拓扑或关键算法，给出简洁的对比表与选型依据。】
+
+\begin{table}[H]
+\centering
+\caption{核心方案对比与选型说明（示例）。}
+\label{tab:scheme}
+\begin{tabularx}{\textwidth}{@{}p{0.16\textwidth}p{0.24\textwidth}p{0.24\textwidth}X@{}}
+\toprule
+比较项 & 方案一 & 方案二 & 最终选型与理由 \\
+\midrule
+主控平台 & STM32F407 & RP2040 / ESP32 & 【填写选型，结合采样率/算力/外设说明理由】 \\
+模拟前端/功率级 & 【方案 A】 & 【方案 B】 & 【结合带宽/噪声/效率/成本说明理由】 \\
+核心算法 & 【方案 A】 & 【方案 B】 & 【结合实时性/精度/资源占用说明理由】 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ==================== 2. 理论分析与参数计算 ====================
+\section{理论分析与关键参数计算}
+% 提示：给出电路参数、控制律、滤波器截止频率、采样率/分辨率或功率损耗等核心推导与定量计算。
+
+\subsection{关键电路 / 数学模型}
+【例如：截止频率、分压与偏置网络、电感电流纹波、PID 参数或 FFT 频率分辨率等计算。】
+\begin{equation}
+  f_c = \frac{1}{2\pi R C}, \qquad \Delta f = \frac{f_s}{N}
+  \label{eq:example}
+\end{equation}
+【结合式~\eqref{eq:example} 给出本作品实际取值的代入过程，并说明所选器件标准值与理论值的偏差。】
+
+\subsection{抗干扰、保护与可靠性设计}
+【说明输入过压/反接保护、限流保护、电源去耦、接地分割、软件看门狗或异常恢复机制。】
+
+% ==================== 3. 硬件与软件实现 ====================
+\section{硬件与软件实现}
+
+\subsection{硬件电路与结构实现}
+【附上关键原理图截图、PCB 布局或洞洞板实物照片（放入 \texttt{figures/} 目录后用 \texttt{\textbackslash includegraphics} 插入），重点说明接口定义、布线要点与结构固定方式。】
+
+% 插图示例（取消注释并替换为实际图片）：
+% \begin{figure}[H]
+% \centering
+% \includegraphics[width=0.82\textwidth]{figures/schematic.png}
+% \caption{核心电路原理图。}
+% \label{fig:sch}
+% \end{figure}
+
+\subsection{软件架构与核心算法实现}
+【说明程序主循环、中断/DMA 调度逻辑、状态机切换以及关键算法流程。】
+
+% 核心代码片段示例（只贴最关键的 10--30 行逻辑，勿贴整份工程源码）：
+\begin{lstlisting}[language=C,caption={核心处理逻辑示例（请替换为本队关键代码片段或删去）。}]
+// Example: compute total RMS including DC offset
+float calc_total_rms(const float *buf, int n) {
+    double sum_sq = 0.0;
+    for (int i = 0; i < n; i++) sum_sq += (double)buf[i] * buf[i];
+    return (float)sqrt(sum_sq / n);
+}
+\end{lstlisting}
+
+% ==================== 4. 测试方法与原始实测数据 ====================
+\section{测试方法与原始实测数据}
+% 对应章程 D 项评分：测试方法与原始数据（4 分）
+% 提示：必须给出实测仪器型号、测试接线条件及真实原始读数，切勿只写“满足要求”而无数据。
+
+\subsection{测试环境与仪器清单}
+\begin{itemize}
+  \item \textbf{主要仪器}：【如：Siglent SDG1062X 信号源、SDS5054X 示波器、直流电子负载、万用表等】；
+  \item \textbf{测试条件}：【如：供电电压、探头衰减档位、耦合方式、带宽限制、负载电阻、环境光等】。
+\end{itemize}
+
+\subsection{基础要求实测数据}
+【按对应赛题基础评分表逐项列出输入真值、实测值与误差。】
+
+\begin{table}[H]
+\centering
+\caption{基础要求实测原始数据记录（示例，请按所选赛题指标修改表头）。}
+\label{tab:test_base}
+\begin{tabularx}{\textwidth}{@{}ccccX@{}}
+\toprule
+测试组别 & 输入条件 / 设定值 & 仪器参考真值 & 作品实测读数 & 绝对/相对误差与判定 \\
+\midrule
+1 & 【条件 1】 & 【真值】 & 【实测值】 & 【误差，达标/未达标】 \\
+2 & 【条件 2】 & 【真值】 & 【实测值】 & 【误差，达标/未达标】 \\
+3 & 【条件 3】 & 【真值】 & 【实测值】 & 【误差，达标/未达标】 \\
+4 & 【条件 4】 & 【真值】 & 【实测值】 & 【误差，达标/未达标】 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{提高要求实测数据}
+【逐项记录已完成的提高项原始数据与示波器/实物截图；未完成的提高项如实注明“未实现”即可。】
+
+% ==================== 5. 误差与局限性分析 ====================
+\section{误差分析、局限性与改进方向}
+% 对应章程 D 项评分：误差局限分析与引用披露（3 分）
+
+\begin{enumerate}
+  \item \textbf{主要误差来源}：【定量分析误差来源，如 ADC 量化误差、基准电压漂移、运放输入失调/带宽滚降、PCB 寄生参数、采样时钟抖动或传感器标定误差等】。
+  \item \textbf{调试中遇到的典型问题与解决}：【列举 1--3 个真实排障案例（现象 $\rightarrow$ 定位方法 $\rightarrow$ 解决方案），体现真实工程调试过程】。
+  \item \textbf{当前局限与后续改进}：【客观指出系统边界条件、未达标项原因及可行的后续优化方案】。
+\end{enumerate}
+
+% ==================== 6. 物料清单与成员分工 ====================
+\section{物料清单（BOM）与成员分工}
+
+\subsection{主要物料清单}
+\begin{table}[H]
+\centering
+\caption{主要元器件与模块清单（如一队多题共用硬件，须在备注中说明）。}
+\begin{tabularx}{\textwidth}{@{}p{0.22\textwidth}p{0.22\textwidth}p{0.08\textwidth}X@{}}
+\toprule
+名称 & 型号 / 规格 & 数量 & 用途与来源说明（自焊 / 现成模块 / 复用） \\
+\midrule
+主控板 / 芯片 & 【如 STM32F407VGT6】 & 1 & 核心采集与控制 \\
+关键芯片 / 模块 & 【如 OPA2350 / TPS5430】 & 2 & 模拟前端 / 功率级 \\
+显示屏 / 传感器 & 【如 2.4 寸 SPI TFT】 & 1 & 波形与参数显示 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{成员分工说明}
+\begin{table}[H]
+\centering
+\caption{团队成员职责与主要贡献（须与 Git 提交记录、个人周报及现场答辩一致）。}
+\begin{tabularx}{\textwidth}{@{}p{0.14\textwidth}p{0.16\textwidth}p{0.24\textwidth}X@{}}
+\toprule
+姓名 & 学号 & GitHub 用户名 & 承担模块与主要工作 \\
+\midrule
+【成员 1】 & 【学号】 & \texttt{@username1} & 【如：模拟前端设计与 PCB 焊接、输入校准】 \\
+【成员 2】 & 【学号】 & \texttt{@username2} & 【如：ADC+DMA 采集、触发与 FFT 算法】 \\
+【成员 3】 & 【学号】 & \texttt{@username3} & 【如：UI 界面、联调测试与报告整理】 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ==================== 7. 外部资源与 AI 使用披露 ====================
+\section{外部资源、开源项目与 AI 工具使用披露}
+% 按章程第 4.4 条要求，须如实列明 AI 工具用途、开源项目及现成模块型号；如未使用，请直接注明“无”。
+
+\begin{enumerate}
+  \item \textbf{AI 工具使用情况}：【如：使用 ChatGPT / DeepSeek / Copilot 辅助查询 STM32 DMA 寄存器配置、排查 LaTeX 表格报错；核心控制/滤波算法与现场调试均由本队独立完成。（若未使用请填“无”）】
+  \item \textbf{开源代码与第三方库}：【列明库名、版本/仓库链接及用途，如：ARM CMSIS-DSP（FFT 运算）、LVGL v8.3（屏幕显示）等。】
+  \item \textbf{现成功能模块与外部帮助}：【列明所购现成模块型号（须符合所选赛题方案边界），以及向老师/同学请教的具体问题。】
+  \item \textbf{多题共用说明（如适用）}：【若本队参加多个赛题且共用部分硬件/电源/底盘，请在此说明；单题参赛可删除本条或填“无”。】
+\end{enumerate}
+
+% ==================== 参考文献 ====================
+\begin{thebibliography}{9}
+  \bibitem{ref1} 【作者/厂商】. 【文档或教材名称，如：STM32F407xx Reference Manual (RM0090)】. 【年份】.
+  \bibitem{ref2} 【作者/厂商】. 【关键芯片数据手册，如：OPA2350 Datasheet】. 【年份】.
+\end{thebibliography}
+
+\end{document}
